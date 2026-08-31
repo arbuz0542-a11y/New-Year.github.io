@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 Новогодняя Викторина</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0a1f2e 0%, #1a3a4a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .app {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 60px 60px 40px 40px;
+            padding: 30px;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            transition: all 0.3s;
+        }
+
+        /* Шапка */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed rgba(255, 215, 0, 0.3);
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 2.5rem;
+            color: #f8e3a0;
+            text-shadow: 0 0 15px #ffb347, 0 0 30px #ff8c00;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            font-size: 1rem;
+            color: #b0d4e8;
+            display: block;
+            margin-top: -8px;
+            letter-spacing: 4px;
+        }
+
+        .role-badge {
+            background: #2d5f6b;
+            padding: 10px 24px;
+            border-radius: 50px;
+            color: #f0f9ff;
+            font-weight: bold;
+            box-shadow: 0 0 15px #4fc3ff77;
+            border: 1px solid #7fd8ff;
+            font-size: 1.2rem;
+        }
+
+        /* Две колонки */
+        .columns {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .col {
+            flex: 1 1 400px;
+            background: rgba(10, 30, 40, 0.6);
+            border-radius: 40px;
+            padding: 20px 20px 30px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .col h2 {
+            color: #ffe9b6;
+            font-size: 1.8rem;
+            border-left: 6px solid #ffc107;
+            padding-left: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* --- Панель ведущего --- */
+        .creator-area {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .question-creator {
+            background: #1a3b48;
+            border-radius: 30px;
+            padding: 18px;
+            box-shadow: 0 8px 0 #0a1f2a;
+        }
+
+        .question-creator input,
+        .question-creator textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 30px;
+            background: #0a202b;
+            color: #eaf6ff;
+            font-size: 1rem;
+            border: 1px solid #3b6f80;
+            transition: 0.2s;
+        }
+
+        .question-creator input:focus,
+        .question-creator textarea:focus {
+            outline: none;
+            border-color: #ffbf69;
+            box-shadow: 0 0 15px #ffb34755;
+        }
+
+        .question-creator textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .flex-row input {
+            flex: 1;
+        }
+
+        .btn {
+            background: #ffb347;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: #0a1f2e;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 6px 0 #b16f1a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b16f1a;
+        }
+
+        .btn-secondary {
+            background: #4b7f8f;
+            box-shadow: 0 6px 0 #1f4857;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #d94f4f;
+            box-shadow: 0 6px 0 #8f2b2b;
+            color: white;
+        }
+
+        .btn-success {
+            background: #4caf84;
+            box-shadow: 0 6px 0 #1f6b4f;
+            color: white;
+        }
+
+        .btn-game {
+            background: #b98cff;
+            box-shadow: 0 6px 0 #6f4faf;
+            color: #1a1a2e;
+        }
+
+        .timer-section {
+            background: #122b36;
+            border-radius: 40px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .timer-display {
+            font-size: 3.2rem;
+            font-weight: bold;
+            color: #fff2b5;
+            text-shadow: 0 0 20px #f7b32b;
+            letter-spacing: 6px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .question-pool {
+            background: #0d2530;
+            border-radius: 30px;
+            padding: 14px;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+
+        .question-pool::-webkit-scrollbar {
+            width: 6px;
+        }
+        .question-pool::-webkit-scrollbar-track {
+            background: #1b3f4b;
+            border-radius: 10px;
+        }
+        .question-pool::-webkit-scrollbar-thumb {
+            background: #ffb347;
+            border-radius: 10px;
+        }
+
+        .q-item {
+            background: #1a3b4a;
+            padding: 12px 16px;
+            margin: 8px 0;
+            border-radius: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #ffc107;
+            color: #ddf0fa;
+            font-weight: 500;
+        }
+
+        .q-item small {
+            color: #acd3e0;
+            font-weight: 300;
+        }
+
+        .q-item button {
+            background: transparent;
+            border: 1px solid #ff7b7b;
+            color: #ff7b7b;
+            border-radius: 40px;
+            padding: 4px 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .q-item button:hover {
+            background: #ff7b7b;
+            color: #0a1f2e;
+        }
+
+        /* --- Игроки --- */
+        .players-area {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .player-list {
+            background: #0d2530;
+            border-radius: 30px;
+            padding: 14px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .player-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1f4252;
+            padding: 10px 20px;
+            margin: 8px 0;
+            border-radius: 60px;
+            color: #e3f0f7;
+            font-weight: 500;
+            border: 1px solid #356b7a;
+        }
+
+        .player-item .score {
+            background: #ffb347;
+            color: #0a1f2e;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-weight: bold;
+        }
+
+        .player-controls {
+            display: flex;
+            gap: 6px;
+        }
+
+        .player-controls button {
+            background: #2d5f6b;
+            border: none;
+            border-radius: 30px;
+            padding: 4px 14px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .add-player-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .add-player-form input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 60px;
+            border: none;
+            background: #0a202b;
+            color: white;
+            border: 1px solid #3b6f80;
+        }
+
+        .game-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .current-question-box {
+            background: #1a3b48;
+            border-radius: 30px;
+            padding: 14px 22px;
+            border-left: 8px solid #ffc107;
+            color: #f5f9ff;
+        }
+
+        .current-question-box strong {
+            color: #ffd966;
+        }
+
+        .footer-actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            border-top: 1px solid #3b6f8066;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app" id="app">
+    <div class="header">
+        <div class="logo">
+            <h1>🎅 Новогодний Квиз</h1>
+            <span>✦ ведущий управляет игрой ✦</span>
+        </div>
+        <div class="role-badge">👑 Создатель / Ведущий</div>
+    </div>
+
+    <div class="columns">
+        <!-- Колонка ведущего -->
+        <div class="col">
+            <h2>🎛️ Управление</h2>
+            <div class="creator-area">
+                <!-- Создание вопроса -->
+                <div class="question-creator">
+                    <input type="text" id="questionInput" placeholder="Вопрос..." />
+                    <div class="flex-row">
+                        <input type="text" id="answerInput" placeholder="Правильный ответ" />
+                        <input type="number" id="pointsInput" placeholder="Баллы" value="10" />
+                    </div>
+                    <textarea id="optionsInput" placeholder="Варианты (через запятую)"></textarea>
+                    <button class="btn" @click="addQuestion">➕ Добавить вопрос</button>
+                </div>
+
+                <!-- Таймер -->
+                <div class="timer-section">
+                    <span style="color:#b3d9e8; font-weight:500;">⏳ Таймер</span>
+                    <span class="timer-display" id="timerDisplay">00:00</span>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn btn-secondary" @click="startTimer">▶ Старт</button>
+                        <button class="btn btn-danger" @click="stopTimer">⏹ Стоп</button>
+                        <button class="btn btn-secondary" @click="resetTimer">↺ Сброс</button>
+                    </div>
+                </div>
+
+                <!-- Пул вопросов -->
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <span style="color:#d0e8f0;">📚 Вопросы ({{ questions.length }})</span>
+                        <button class="btn btn-danger" style="padding:4px 18px;" @click="clearQuestions">✖ Очистить</button>
+                    </div>
+                    <div class="question-pool" id="questionPool">
+                        <div v-for="(q, index) in questions" :key="index" class="q-item">
+                            <span>{{ q.question }} <small>({{ q.points }} баллов)</small></span>
+                            <button @click="deleteQuestion(index)">✕</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Колонка игроков -->
+        <div class="col">
+            <h2>🎮 Игроки</h2>
+            <div class="players-area">
+                <div class="add-player-form">
+                    <input type="text" id="playerNameInput" placeholder="Имя игрока" />
+                    <button class="btn btn-success" @click="addPlayer">➕ Добавить</button>
+                </div>
+
+                <div class="player-list" id="playerList">
+                    <div v-for="(p, idx) in players" :key="idx" class="player-item">
+                        <span>🎄 {{ p.name }}</span>
+                        <span class="score">{{ p.score }} баллов</span>
+                        <div class="player-controls">
+                            <button @click="changeScore(idx, 5)">+5</button>
+                            <button @click="changeScore(idx, -5)">-5</button>
+                            <button @click="removePlayer(idx)" style="background:#b34141;">✕</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Текущий вопрос и быстрые действия -->
+                <div class="current-question-box" v-if="currentQuestion">
+                    <strong>📌 Текущий вопрос:</strong> {{ currentQuestion.question }}
+                    <span style="display:block; margin-top:4px; color:#b8dceb;">✔ {{ currentQuestion.answer }} | 🏆 {{ currentQuestion.points }} баллов</span>
+                </div>
+                <div v-else class="current-question-box" style="opacity:0.6;">
+                    <strong>⏳ Нет активного вопроса</strong>
+                </div>
+
+                <div class="game-controls">
+                    <button class="btn btn-game" @click="pickRandomQuestion">🎲 Случайный вопрос</button>
+                    <button class="btn btn-game" @click="resetGame">🔄 Сброс игры</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Дополнительные кнопки -->
+    <div class="footer-actions">
+        <button class="btn" @click="saveGame">💾 Сохранить игру</button>
+        <button class="btn btn-secondary" @click="loadGame">📂 Загрузить игру</button>
+        <button class="btn btn-danger" @click="clearAll">🗑️ Полный сброс</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+<script>
+    new Vue({
+        el: '#app',
+        data: {
+            questions: [
+                { question: 'Какой цвет у Деда Мороза?', answer: 'Красный', points: 10, options: ['Красный', 'Синий', 'Зеленый'] },
+                { question: 'Сколько месяцев в году?', answer: '12', points: 5, options: ['10', '11', '12'] }
+            ],
+            players: [
+                { name: 'Снегурочка', score: 20 },
+                { name: 'Дед Мороз', score: 35 }
+            ],
+            currentQuestion: null,
+            timerInterval: null,
+            timerSeconds: 0,
+            timerRunning: false,
+        },
+        methods: {
+            addQuestion() {
+                const qInput = document.getElementById('questionInput');
+                const aInput = document.getElementById('answerInput');
+                const pInput = document.getElementById('pointsInput');
+                const oInput = document.getElementById('optionsInput');
+
+                const question = qInput.value.trim();
+                const answer = aInput.value.trim();
+                const points = parseInt(pInput.value) || 10;
+                const optionsRaw = oInput.value.trim();
+                const options = optionsRaw ? optionsRaw.split(',').map(s => s.trim()) : [];
+
+                if (!question || !answer) {
+                    alert('Введите вопрос и правильный ответ!');
+                    return;
+                }
+
+                this.questions.push({ question, answer, points, options });
+                qInput.value = '';
+                aInput.value = '';
+                pInput.value = '10';
+                oInput.value = '';
+            },
+            deleteQuestion(index) {
+                this.questions.splice(index, 1);
+                if (this.currentQuestion && this.questions.indexOf(this.currentQuestion) === -1) {
+                    this.currentQuestion = null;
+                }
+            },
+            clearQuestions() {
+                if (confirm('Удалить все вопросы?')) {
+                    this.questions = [];
+                    this.currentQuestion = null;
+                }
+            },
+            addPlayer() {
+                const input = document.getElementById('playerNameInput');
+                const name = input.value.trim();
+                if (!name) return alert('Введите имя игрока');
+                this.players.push({ name, score: 0 });
+                input.value = '';
+            },
+            removePlayer(index) {
+                this.players.splice(index, 1);
+            },
+            changeScore(index, delta) {
+                this.players[index].score = Math.max(0, this.players[index].score + delta);
+            },
+            pickRandomQuestion() {
+                if (!this.questions.length) return alert('Нет вопросов!');
+                const randomIndex = Math.floor(Math.random() * this.questions.length);
+                this.currentQuestion = this.questions[randomIndex];
+            },
+            resetGame() {
+                if (confirm('Сбросить очки всех игроков и очистить текущий вопрос?')) {
+                    this.players.forEach(p => p.score = 0);
+                    this.currentQuestion = null;
+                }
+            },
+            clearAll() {
+                if (confirm('Полный сброс: удалить все вопросы, игроков и таймер?')) {
+                    this.questions = [];
+                    this.players = [];
+                    this.currentQuestion = null;
+                    this.stopTimer();
+                    this.timerSeconds = 0;
+                    this.updateTimerDisplay();
+                }
+            },
+            // Таймер
+            startTimer() {
+                if (this.timerRunning) return;
+                this.timerRunning = true;
+                this.timerInterval = setInterval(() => {
+                    this.timerSeconds++;
+                    this.updateTimerDisplay();
+                }, 1000);
+            },
+            stopTimer() {
+                this.timerRunning = false;
+                clearInterval(this.timerInterval);
+            },
+            resetTimer() {
+                this.stopTimer();
+                this.timerSeconds = 0;
+                this.updateTimerDisplay();
+            },
+            updateTimerDisplay() {
+                const mins = Math.floor(this.timerSeconds / 60);
+                const secs = this.timerSeconds % 60;
+                document.getElementById('timerDisplay').textContent =
+                    `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            },
+            // Сохранение и загрузка
+            saveGame() {
+                const data = {
+                    questions: this.questions,
+                    players: this.players,
+                    currentQuestion: this.currentQuestion,
+                    timerSeconds: this.timerSeconds
+                };
+                localStorage.setItem('nyGameData', JSON.stringify(data));
+                alert('Игра сохранена!');
+            },
+            loadGame() {
+                const raw = localStorage.getItem('nyGameData');
+                if (!raw) return alert('Нет сохранений');
+                try {
+                    const data = JSON.parse(raw);
+                    this.questions = data.questions || [];
+                    this.players = data.players || [];
+                    this.currentQuestion = data.currentQuestion || null;
+                    this.timerSeconds = data.timerSeconds || 0;
+                    this.updateTimerDisplay();
+                    alert('Загрузка выполнена!');
+                } catch (e) {
+                    alert('Ошибка загрузки');
+                }
+            }
+        },
+        mounted() {
+            this.updateTimerDisplay();
+        }
+    });
+</script>
+</body>
+                      </html>
